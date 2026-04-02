@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ProjectFlow Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-badge">PF</div>
+        <div>
+          <h1>ProjectFlow</h1>
+          <p>Task Dashboard</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-link active">Dashboard</a>
+        <a href="#" class="nav-link">Settings</a>
+      </nav>
+    </aside>
+
+    <!-- Main -->
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="mobile-menu-wrap">
+            <button id="menuBtn" class="icon-btn mobile-only" aria-label="Open menu">
+              ☰
+            </button>
+
+            <div id="mobilePopover" class="popover hidden">
+              <a href="#" class="popover-link active">Dashboard</a>
+              <a href="#" class="popover-link">Settings</a>
+            </div>
+          </div>
+
+          <div>
+            <h2 class="page-title">Dashboard</h2>
+            <p class="page-subtitle">Manage your work, stay ahead of deadlines.</p>
+          </div>
+        </div>
+
+        <button id="openModalBtn" class="primary-btn">+ Add Task</button>
+      </header>
+
+      <!-- Stats -->
+      <section class="stats-grid">
+        <article class="stat-card">
+          <p class="stat-label">Total Tasks</p>
+          <h3 id="totalTasks">0</h3>
+        </article>
+
+        <article class="stat-card">
+          <p class="stat-label">In Progress</p>
+          <h3 id="inProgressTasks">0</h3>
+        </article>
+
+        <article class="stat-card">
+          <p class="stat-label">Completed</p>
+          <h3 id="completedTasks">0</h3>
+        </article>
+
+        <article class="stat-card">
+          <p class="stat-label">Overdue</p>
+          <h3 id="overdueTasks">0</h3>
+        </article>
+      </section>
+
+      <!-- Tasks Section -->
+      <section class="tasks-section">
+        <div class="tasks-header">
+          <div class="search-wrap">
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Search by task name or description..."
+            />
+          </div>
+
+          <div class="sort-wrap">
+            <button id="sortBtn" class="secondary-btn">Sort</button>
+            <div id="sortDropdown" class="sort-dropdown hidden">
+              <button class="sort-option" data-sort="date">Sort by Date</button>
+              <button class="sort-option" data-sort="priority">Sort by Priority</button>
+              <button class="sort-option" data-sort="name">Sort by Name</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="tabs" id="tabs">
+          <button class="tab active" data-filter="all">All</button>
+          <button class="tab" data-filter="todo">To Do</button>
+          <button class="tab" data-filter="in-progress">In Progress</button>
+          <button class="tab" data-filter="done">Completed</button>
+        </div>
+
+        <div id="taskGrid" class="task-grid"></div>
+        <div id="emptyState" class="empty-state hidden">
+          No tasks match your current search or filter.
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal -->
+  <div id="modalOverlay" class="modal-overlay hidden">
+    <div
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+    >
+      <div class="modal-header">
+        <h3 id="modalTitle">Add New Task</h3>
+        <button id="closeModalBtn" class="icon-btn" aria-label="Close modal">✕</button>
+      </div>
+
+      <form id="taskForm" class="task-form">
+        <div class="form-group">
+          <label for="taskName">Task Name *</label>
+          <input type="text" id="taskName" required />
+        </div>
+
+        <div class="form-group">
+          <label for="taskDesc">Description</label>
+          <textarea id="taskDesc" rows="4"></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="taskPriority">Priority</label>
+            <select id="taskPriority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="taskStatus">Status</label>
+            <select id="taskStatus">
+              <option value="todo" selected>To Do</option>
+              <option value="in-progress">In Progress</option>
+              <option value="done">Completed</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="taskDate">Due Date</label>
+          <input type="date" id="taskDate" />
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="cancelModalBtn" class="secondary-btn">Cancel</button>
+          <button type="submit" class="primary-btn">Add Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
