@@ -1,1 +1,1 @@
-# vidura-madusanka-web-capstone
+# web capstone
